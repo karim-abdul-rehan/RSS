@@ -1,0 +1,19 @@
+{
+  "siteTitle": "My Automated News Hub",
+  "siteDescription": "Latest posts and news updated automatically via RSS.",
+  "maxItems": 60,
+  "feeds": [
+    {
+      "name": "Hacker News",
+      "url": "https://hnrss.org/frontpage"
+    },
+    {
+      "name": "CSS-Tricks",
+      "url": "https://css-tricks.com/feed/"
+    },
+    {
+      "name": "BBC World News",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    }
+  ]
+}
