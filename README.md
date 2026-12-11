@@ -1,4 +1,3 @@
-# RSS
 # Automated Static RSS Reader
 
 A zero-touch static RSS reader powered by **GitHub Actions** and **GitHub Pages**. It periodically fetches multiple RSS/Atom feeds, deduplicates articles, sanitizes full-text HTML content, and builds a split-pane Feeder-style web app—without requiring a backend server or database.
@@ -15,7 +14,7 @@ A zero-touch static RSS reader powered by **GitHub Actions** and **GitHub Pages*
 
 ---
 
-## Project Structure
+### Project Structure
 
 ```text
 ├── .github/
@@ -33,7 +32,7 @@ A zero-touch static RSS reader powered by **GitHub Actions** and **GitHub Pages*
 └── package.json
 ```
 
-Quick Start & Deployment
+### Quick Start & Deployment
 1. Configure Your Feeds
 Edit feeds.json to set your site title, article limit, and RSS/Atom feed URLs:
 ```json
@@ -67,22 +66,18 @@ Edit feeds.json to set your site title, article limit, and RSS/Atom feed URLs:
  * Once the workflow completes, your site will be live at https://<your-username>.github.io/<repo-name>/.
 From this point forward, GitHub Actions automatically fetches new articles and updates your live site every hour.
 Local Development
-Requires Node.js 20+.
-# Install dependencies
-`npm install`
+Requires **Node.js 20+**.
+```bash
+npm install     #Install dependencies
 
-# Fetch RSS feeds into data/news.json
-`npm run fetch`
+npm run fetch    #Fetch RSS feeds into data/news.json
 
-# Build the static HTML site into dist/
-`npm run build`
+npm run build    #Build the static HTML site into dist/
 
-# Run both fetch and build together
-`npm run update`
+npm run update    #Run both fetch and build together
 
-To preview the built site locally, serve the dist/ directory with any static server:
-`npx serve dist`
-
+npx serve dist    #To preview the built site locally, serve the dist/ directory with any static server:
+```
 Customization
 Change Update Frequency
 Edit the cron expression in .github/workflows/update-site.yml (times are in UTC):
@@ -100,7 +95,7 @@ Keyboard Shortcuts
 | J | Open the next article |
 | K | Open the previous article |
 | Esc | Clear and unfocus the search input |
-Notes & Limitations
+## Notes & Limitations
  * Excerpt-only feeds: Some publishers only include a short summary in their RSS feed rather than full article HTML. For those entries, the reader displays all content provided by the feed alongside the Open Original ↗ button.
  * GitHub Actions inactivity rule: On public repositories, GitHub disables scheduled workflows if there are no repository commits for 60 consecutive days. If updates pause after two months of inactivity, re-enable the workflow in the Actions tab.
 
