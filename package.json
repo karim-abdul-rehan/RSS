@@ -1,0 +1,14 @@
+{
+  "name": "rss-auto-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-rss.js",
+    "build": "node scripts/build-site.js",
+    "update": "npm run fetch && npm run build"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}
