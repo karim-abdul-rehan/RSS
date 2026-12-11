@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import Parser from "rss-parser";
+import sanitizeHtml from "sanitize-html";
 
 const CONFIG_PATH = path.resolve("feeds.json");
 const OUTPUT_PATH = path.resolve("data/news.json");
@@ -10,7 +11,35 @@ const parser = new Parser({
   headers: {
     "User-Agent": "AutomatedStaticRSSSite/1.0",
   },
+  customFields: {
+    item: [
+      ["content:encoded", "contentEncoded"],
+      ["description", "description"],
+    ],
+  },
 });
+
+function cleanHtml(rawHtml) {
+  if (!rawHtml) return "";
+  return sanitizeHtml(rawHtml, {
+    allowedTags: [
+      "p", "br", "b", "strong", "i", "em", "u", "s", "blockquote",
+      "h1", "h2", "h3", "h4", "ul", "ol", "li", "pre", "code",
+      "a", "img", "figure", "figcaption", "hr", "table", "thead", "tbody", "tr", "th", "td"
+    ],
+    allowedAttributes: {
+      a: ["href", "title", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height"],
+    },
+    allowedSchemes: ["http", "https"],
+    transformTags: {
+      a: sanitizeHtml.simpleTransform("a", {
+        target: "_blank",
+        rel: "noopener noreferrer",
+      }),
+    },
+  });
+}
 
 function normalizeUrl(rawUrl) {
   if (!rawUrl) return "";
@@ -49,15 +78,22 @@ async function fetchSingleFeed(feedConfig) {
   const feed = await parser.parseURL(feedConfig.url);
   const sourceTitle = feedConfig.name || feed.title?.trim() || "Unknown Source";
 
-  return (feed.items || []).map((item) => ({
-    title: (item.title || "Untitled").trim(),
-    link: (item.link || "").trim(),
-    guid: item.guid ? String(item.guid).trim() : "",
-    publishedAt: item.isoDate || item.pubDate || null,
-    timestamp: parseTimestamp(item),
-    source: sourceTitle,
-    summary: (item.contentSnippet || item.summary || "").trim().slice(0, 280),
-  }));
+  return (feed.items || []).map((item) => {
+    const rawBody = item.contentEncoded || item.content || item.description || item.summary || "";
+    const contentHtml = cleanHtml(rawBody);
+
+    return {
+      title: (item.title || "Untitled").trim(),
+      link: (item.link || "").trim(),
+      guid: item.guid ? String(item.guid).trim() : "",
+      author: (item.creator || item.author || "").trim(),
+      publishedAt: item.isoDate || item.pubDate || null,
+      timestamp: parseTimestamp(item),
+      source: sourceTitle,
+      summary: (item.contentSnippet || item.summary || "").trim().slice(0, 220),
+      contentHtml,
+    };
+  });
 }
 
 async function main() {
@@ -101,11 +137,11 @@ async function main() {
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, "utf8");
-  console.log(`Saved ${uniqueItems.length} items to ${OUTPUT_PATH}`);
+  console.log(`Saved ${uniqueItems.length} full-content items to ${OUTPUT_PATH}`);
 }
 
 main().catch((err) => {
   console.error("Fatal error:", err);
   process.exit(1);
 });
-       
+      
