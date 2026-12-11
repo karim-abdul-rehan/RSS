@@ -43,15 +43,15 @@ Edit feeds.json to set your site title, article limit, and RSS/Atom feed URLs:
   "feeds": [
     {
       "name": "Hacker News",
-      "url": "[https://hnrss.org/frontpage](https://hnrss.org/frontpage)"
+      "url": "https://hnrss.org/frontpage"
     },
     {
       "name": "CSS-Tricks",
-      "url": "[https://css-tricks.com/feed/](https://css-tricks.com/feed/)"
+      "url": "https://css-tricks.com/feed/"
     },
     {
       "name": "BBC World News",
-      "url": "[https://feeds.bbci.co.uk/news/world/rss.xml](https://feeds.bbci.co.uk/news/world/rss.xml)"
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
     }
   ]
 }
