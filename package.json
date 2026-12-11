@@ -9,6 +9,7 @@
     "update": "npm run fetch && npm run build"
   },
   "dependencies": {
-    "rss-parser": "^3.13.0"
+    "rss-parser": "^3.13.0",
+    "sanitize-html": "^2.14.0"
   }
 }
