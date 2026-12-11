@@ -12,8 +12,8 @@
       "url": "https://tuta.com/blog/feed.xml"
     },
     {
-      "name": "Google",
-      "url": "https://developers.googleblog.com/feeds/posts/default?alt=rss"
+      "name": "TheHackersNews",
+      "url": "https://feeds.feedburner.com/TheHackersNews"
     },
     {
       "name": "PortSwigger",
