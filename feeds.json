@@ -1,7 +1,7 @@
 {
   "siteTitle": "My Automated News Hub",
   "siteDescription": "Latest posts and news updated automatically via RSS.",
-  "maxItems": 60,
+  "maxItems": 200,
   "feeds": [
     {
       "name": "proton",
